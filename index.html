@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar-MA" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل البرنامج</title>
+<script>
+/* ====== MODIFIEZ SEULEMENT CETTE PARTIE ====== */
+const APP = {
+  nom:         "Gestion Scolaire",
+  description: "برنامج لتدبير المؤسسات التعليمية بالمغرب، موجه للمديرين والحراس العامين، ويعمل على ويندوز دون اتصال بالإنترنت.",
+  version:     "1.0.103",
+  date:        "",
+  taille:      "80 Mo",
+  fichier:     "https://github.com/aromed/gestion-scolaire/releases/download/v1.0.103/GestionScolaire-Setup-1.0.103.exe",
+  systeme:     "Windows (64 bits)",
+  editeur:     "Gestion Scolaire",
+  email:       "",            // ex : contact@votredomaine.ma
+  whatsapp:    "",            // ex : 2126XXXXXXXX (sans + ni espaces)
+  sha256:      "f86c09c5762c02423b3ba8c8e4a45ccf5ac87bfc3c5a39a98473c3672475030b",            // Windows : certutil -hashfile GestionScolaire-Setup-1.0.103.exe SHA256
+  fonctions: [
+    ["التلاميذ", "تنظيم ملفات التلاميذ ومعلوماتهم في مكان واحد."],
+    ["الغياب والتأخر", "تسجيل الغياب والتأخر وتتبعهما."],
+    ["الامتحانات", "تدبير الامتحانات داخل المؤسسة."],
+    ["الموظفون وجداول الحصص", "تدبير شؤون الموظفين واستعمالات الزمن."],
+    ["الجمعيات والمساهمات", "تتبع الجمعيات والمساهمات المالية."],
+    ["الحفظ والطباعة", "نسخ احتياطي للبيانات، مع الطباعة والتصدير بعد تفعيل الترخيص."]
+  ],
+  nouveautes: []             // ex : ["جديد 1", "جديد 2"] (section masquée si vide)
+};
+/* ====== FIN ====== */
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.8 "Segoe UI",Tahoma,Arial,sans-serif;color:#1d2433;background:#fff}
+.w{max-width:960px;margin:auto;padding:0 24px}
+header{background:#20304f;color:#fff;padding:72px 0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.35;margin:0 0 12px}
+header p{max-width:34em;margin:0 0 28px;color:#dbe3f2}
+.btn{display:inline-block;background:#ffc24b;color:#1d2433;font-weight:700;padding:14px 32px;border-radius:8px;text-decoration:none}
+.btn:hover{background:#ffd27a}
+a:focus-visible{outline:3px solid #6aa5ff;outline-offset:3px}
+header .meta{margin:16px 0 0;font-size:16px}
+section{padding:48px 0 0}
+h2{font-size:28px;margin:0 0 16px}
+h3{font-size:19px;margin:0}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px 48px}
+.f p{margin:4px 0 0;color:#4b566b}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0}
+dt{color:#4b566b}dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+ol,ul{margin:0;padding-inline-start:26px}li{margin-bottom:8px}
+footer{margin-top:64px;padding:28px 0;border-top:1px solid #d8deea;color:#4b566b}
+footer a{color:#20508f;margin-inline-end:20px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1 data-f="nom"></h1>
+  <p data-f="description"></p>
+  <a class="btn" id="dl" download>تحميل البرنامج</a>
+  <p class="meta">الإصدار <bdi data-f="version"></bdi>، الحجم <bdi data-f="taille"></bdi></p>
+</div></header>
+<main class="w">
+  <section><h2>ماذا يقدم البرنامج</h2><div class="f" id="fn"></div></section>
+  <section id="nvs"><h2>الجديد في هذا الإصدار</h2><ul id="nv"></ul></section>
+  <section><h2>طريقة التثبيت</h2><ol>
+    <li>اضغط على زر التحميل واحفظ الملف في جهازك.</li>
+    <li>افتح الملف بعد اكتمال التحميل.</li>
+    <li>إذا ظهر تنبيه من ويندوز، فتأكد أولا من أنك حملت الملف من هذا الموقع ومن تطابق بصمة SHA-256 أدناه.</li>
+    <li>اتبع خطوات التثبيت ثم شغّل البرنامج.</li>
+  </ol></section>
+  <section><h2>معلومات الملف</h2><dl>
+    <dt>النظام</dt><dd><bdi data-f="systeme"></bdi></dd>
+    <dt class="dt">تاريخ الإصدار</dt><dd class="dt" data-f="date"></dd>
+    <dt>الناشر</dt><dd data-f="editeur"></dd>
+    <dt class="sha">SHA-256</dt><dd class="sha" dir="ltr" data-f="sha256"></dd>
+  </dl></section>
+</main>
+<footer><div class="w">
+  <div id="ct"></div>
+  <p>برنامج مستقل، غير تابع لأي جهة حكومية.</p>
+</div></footer>
+<script>
+document.title = "تحميل " + APP.nom;
+document.querySelectorAll("[data-f]").forEach(e => e.textContent = APP[e.dataset.f]);
+document.getElementById("dl").href = APP.fichier;
+const add = (p, t, x) => { const e = document.createElement(t); e.textContent = x; p.append(e); return e; };
+APP.fonctions.forEach(([t, d]) => { const b = add(document.getElementById("fn"), "div", ""); add(b, "h3", t); add(b, "p", d); });
+APP.nouveautes.forEach(n => add(document.getElementById("nv"), "li", n));
+if (!APP.date) document.querySelectorAll(".dt").forEach(e => e.remove());
+if (!APP.nouveautes.length) document.getElementById("nvs").remove();
+if (!APP.sha256) document.querySelectorAll(".sha").forEach(e => e.remove());
+const ct = document.getElementById("ct");
+if (APP.whatsapp) add(ct, "a", "تواصل عبر واتساب").href = "https://wa.me/" + APP.whatsapp;
+if (APP.email) add(ct, "a", APP.email).href = "mailto:" + APP.email;
+</script>
+</body>
+</html>
