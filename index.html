@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحميل البرنامج</title>
+<title>تحميل Gestion Scolaire</title>
+<meta name="description" content="برنامج لتدبير المؤسسات التعليمية بالمغرب، يعمل على حواسيب ويندوز.">
+<meta name="theme-color" content="#20304f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gestion Scolaire">
+<meta property="og:description" content="برنامج لتدبير المؤسسات التعليمية بالمغرب، يعمل على حواسيب ويندوز.">
+<meta property="og:url" content="https://aromed.github.io/gestion-scolaire/">
 <script>
 /* ====== MODIFIEZ SEULEMENT CETTE PARTIE ====== */
 const APP = {
@@ -51,13 +57,40 @@ dt{color:#4b566b}dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
 ol,ul{margin:0;padding-inline-start:26px}li{margin-bottom:8px}
 footer{margin-top:64px;padding:28px 0;border-top:1px solid #d8deea;color:#4b566b}
 footer a{color:#20508f;margin-inline-end:20px}
+.mob{display:none}
+.phone .mob{display:block}
+.phone .pc{display:none}
+button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+header .mob p{margin:0 0 16px}
+header .mob a{color:#fff;display:inline-block;padding:12px 0}
+#msg{min-height:1.8em;overflow-wrap:anywhere}
+@media(max-width:600px){
+  body{font-size:17px}
+  .w{padding:0 20px}
+  header{padding:40px 0 32px}
+  header p{margin-bottom:20px}
+  .btn{display:block;width:100%;text-align:center;padding:15px 20px}
+  section{padding-top:36px}
+  h2{font-size:24px}
+  .f{grid-template-columns:1fr;gap:18px}
+  dl{grid-template-columns:1fr;gap:0}
+  dd{margin-bottom:14px}
+  footer{margin-top:40px}
+  footer a{display:block;padding:10px 0;margin:0}
+}
 </style>
 </head>
 <body>
 <header><div class="w">
   <h1 data-f="nom"></h1>
   <p data-f="description"></p>
-  <a class="btn" id="dl" download>تحميل البرنامج</a>
+  <a class="btn pc" data-dl>تحميل البرنامج</a>
+  <div class="mob">
+    <p>هذا البرنامج يعمل على حاسوب ويندوز فقط. أرسل الرابط إلى حاسوبك لتحميله هناك.</p>
+    <button class="btn" id="share" type="button">أرسل الرابط إلى حاسوبي</button>
+    <div id="msg" role="status"></div>
+    <a data-dl>تحميل الملف على الهاتف رغم ذلك</a>
+  </div>
   <p class="meta">الإصدار <bdi data-f="version"></bdi>، الحجم <bdi data-f="taille"></bdi></p>
 </div></header>
 <main class="w">
@@ -83,7 +116,18 @@ footer a{color:#20508f;margin-inline-end:20px}
 <script>
 document.title = "تحميل " + APP.nom;
 document.querySelectorAll("[data-f]").forEach(e => e.textContent = APP[e.dataset.f]);
-document.getElementById("dl").href = APP.fichier;
+document.querySelectorAll("[data-dl]").forEach(e => e.href = APP.fichier);
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+  document.documentElement.classList.add("phone");
+document.getElementById("share").onclick = async () => {
+  const url = location.href.split(/[?#]/)[0], msg = document.getElementById("msg");
+  if (navigator.share) {
+    try { await navigator.share({ title: APP.nom, url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); msg.textContent = "تم نسخ الرابط. ألصقه في رسالة إلى نفسك."; }
+  catch (e) { msg.textContent = "انسخ هذا الرابط: " + url; }
+};
 const add = (p, t, x) => { const e = document.createElement(t); e.textContent = x; p.append(e); return e; };
 APP.fonctions.forEach(([t, d]) => { const b = add(document.getElementById("fn"), "div", ""); add(b, "h3", t); add(b, "p", d); });
 APP.nouveautes.forEach(n => add(document.getElementById("nv"), "li", n));
